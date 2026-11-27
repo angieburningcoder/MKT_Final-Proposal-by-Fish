@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heinz A.I. Ketchup 提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Unbounded:wght@600;800&display=swap">
+<style>
+/* VOICE: 輕鬆好玩但有分析骨架的課堂提案
+   IDEA: 2000 年代電腦桌面——每段像一個彈出視窗，AI 生圖像在跑 prompt
+   PICTURE: 首屏一個 Y2K 視窗，輸入 "ketchup"，生成五瓶長得都差不多的番茄醬
+   COLOUR and TYPE: 低飽和 Y2K：薰衣草霧紫底、鼠尾草綠、乾燥玫瑰、番茄紅點綴；Unbounded + Noto Sans TC
+   LAYOUT: 沿用前次提案單欄長頁 + 膠囊目錄；故事板、脈絡鏈、分工卡 */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F0F7,#1C1A22);--bg2:light-dark(#FFFFFF,#26232E);--ink:light-dark(#2B2733,#EFEAF5);--muted:light-dark(#6E6878,#B5AEC0);
+--line:light-dark(#E2DCEA,#3A3545);--lav:light-dark(#C9C2E0,#5B5378);--lavT:light-dark(#ECE8F6,#2F2B3D);--sage:light-dark(#B9CDBF,#4B6352);--sageT:light-dark(#E6EFE8,#26322A);
+--rose:light-dark(#E7C3C6,#6E4A4E);--roseT:light-dark(#F8EBEC,#382A2D);--butter:light-dark(#F1E6BE,#5E5534);--red:light-dark(#B8494A,#E58A86);--strong:light-dark(#8F3536,#F2B3AF);
+--chrome:linear-gradient(180deg,light-dark(#FFFFFF,#3C3848) 0%,light-dark(#E4E0EC,#2A2733) 55%,light-dark(#D3CEDE,#23202B) 100%);
+--display:"Unbounded","Noto Sans TC",sans-serif;--body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip;
+background-image:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.5px);background-size:22px 22px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hero{padding-block:48px 20px;background:linear-gradient(180deg,var(--lavT),transparent)}
+.pill{display:inline-block;font-size:13px;color:var(--red);background:var(--bg2);border:1px solid var(--rose);border-radius:999px;padding:3px 12px;margin:0 6px 14px 0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5.4vw,46px);line-height:1.12;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h1 small{display:block;font-family:var(--body);font-weight:900;font-size:clamp(19px,3.2vw,26px);margin-top:10px;line-height:1.4}
+.meta{color:var(--muted);font-size:14px;margin:0 0 22px}
+/* Y2K window */
+.win{background:var(--bg2);border:1.5px solid var(--lav);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--lavT),0 1px 0 #fff inset}
+.bar{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--chrome);border-bottom:1.5px solid var(--lav);font-size:13px;font-weight:700;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--lav);flex:none}.bar i:nth-child(1){background:var(--rose)}.bar i:nth-child(2){background:var(--butter)}.bar i:nth-child(3){background:var(--sage)}
+.bar span{margin-left:6px}
+.prompt{display:flex;gap:8px;align-items:center;padding:14px 16px 4px;flex-wrap:wrap}
+.prompt code{flex:1;font:500 15px/1.4 var(--body);background:var(--lavT);border:1px solid var(--lav);border-radius:999px;padding:8px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt code::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--red)}
+@keyframes blink{50%{opacity:0}}
+.prompt b{font-size:13px;background:var(--red);color:#fff;border-radius:999px;padding:7px 14px}
+.gen{padding:6px 10px 12px}.gen svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin:0 0 12px;padding-inline:12px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;padding-block:22px 4px}
+nav.toc a{font-size:13px;color:var(--ink);text-decoration:none;background:var(--bg2);border:1px solid var(--lav);border-radius:999px;padding:5px 13px;min-height:32px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--lavT)}
+main{padding-block:0 64px}
+h2{font-family:var(--body);font-weight:900;font-size:clamp(21px,3vw,27px);line-height:1.35;margin:56px 0 14px;text-wrap:balance}
+h2 .st{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-2px}
+p{margin:10px 0}strong{color:var(--strong)}a{color:var(--red)}.hint{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.cute{background:var(--roseT);border-color:var(--rose)}.cool{background:var(--lavT);border-color:var(--lav)}
+.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--bg2)}
+/* timeline */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.flow li{position:relative;background:var(--bg2);border:1.5px solid var(--sage);border-radius:12px;padding:12px 10px;font-size:14px;line-height:1.55}
+.flow li b{display:block;font-size:15px;margin-bottom:4px}
+.flow li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sage);color:var(--ink);font-weight:700;font-size:12.5px;margin-bottom:6px}
+.flow li.k{border-color:var(--red);background:var(--roseT)}.flow li.k::before{background:var(--red);color:#fff}
+.flow em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+/* concept map */
+.map{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.map>.cn:nth-child(-n+3){grid-column:1}.map>.cn:nth-child(n+5){grid-column:3}
+.hub{grid-column:2;grid-row:1/4;align-self:center;display:grid;place-items:center;text-align:center;background:var(--red);color:#fff;border-radius:50%;aspect-ratio:1;font-weight:900;font-size:clamp(15px,2.4vw,20px);line-height:1.35;padding:14px;box-shadow:0 0 0 8px var(--roseT),0 0 0 9px var(--rose)}
+.cn{background:var(--bg2);border:1.5px solid var(--lav);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55}
+.cn b{display:block;font-size:15.5px;color:var(--strong);margin-bottom:2px}
+.cn:nth-of-type(2),.cn:nth-of-type(5){border-color:var(--sage)}
+/* storyboard */
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.panel{background:var(--bg2);border:1.5px solid var(--lav);border-radius:12px;overflow:hidden}
+.panel .bar{padding:5px 10px;font-size:12px}
+.panel svg{display:block;width:100%;height:auto;background:var(--lavT)}
+.panel p{margin:0;padding:10px 12px 12px;font-size:14px;line-height:1.55}
+.panel p b{display:block;font-size:15px;margin-bottom:2px}
+svg .ln{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .hd{fill:var(--bg2);stroke:var(--ink);stroke-width:2.6}
+svg .r{fill:var(--red)}svg .rs{fill:var(--rose)}svg .lv{fill:var(--lav)}svg .sg{fill:var(--sage)}svg .bt{fill:var(--butter)}svg .w{fill:var(--bg2)}
+svg text{font-family:var(--body);font-weight:700;fill:var(--ink)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(22px,4vw,32px);line-height:1.15;color:var(--red);white-space:nowrap}
+.stat span{font-size:14px;color:var(--muted)}
+.award{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.award div{flex:1 1 220px;display:flex;gap:10px;align-items:center;background:var(--butter);border-radius:999px;padding:8px 16px;font-size:14.5px;color:#3a3420}
+/* debate */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.vs .mid{font-family:var(--display);font-weight:800;font-size:20px;color:var(--muted)}
+.q{background:var(--bg2);border:2px dashed var(--red);border-radius:14px;padding:16px 18px;font-weight:700;font-size:17px;margin-bottom:14px;text-wrap:balance}
+/* agenda */
+.timebar{display:flex;gap:3px;border-radius:12px;overflow:hidden;margin:8px 0 6px}
+.timebar div{padding:9px 6px;text-align:center;font-size:13px;line-height:1.35;background:var(--lavT)}
+.timebar div:nth-child(even){background:var(--roseT)}.timebar b{display:block;font-size:14.5px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mem{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.mem .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mem .who b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lav);font-family:var(--display);font-size:16px;flex:none}
+.mem:nth-child(even) .who b{background:var(--sage)}
+.mem .who span{font-weight:700;line-height:1.3}.mem .who small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.mem ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-block:20px 40px}
+footer li{margin:3px 0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.team,.story,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.vs{grid-template-columns:minmax(0,1fr)}.vs .mid{text-align:center}
+.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map>.cn{grid-column:auto!important}.hub{grid-column:1/-1;grid-row:1;aspect-ratio:auto;border-radius:14px;padding:16px}
+.timebar{flex-wrap:wrap}.timebar div{flex:1 1 30%!important}}
+@media(max-width:420px){.team,.story,.stats{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prompt code::after{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></symbol>
+<symbol id="btl" viewBox="0 0 40 90"><path d="M15 2h10v10c0 4 9 10 11 22c2 14 2 38 0 50c-1 4-3 5-6 5H10c-3 0-5-1-6-5C2 72 2 48 4 34C6 22 15 16 15 12Z"/><rect x="9" y="44" width="22" height="20" rx="4" fill="#fff" opacity=".85"/><rect x="14" y="0" width="12" height="7" rx="2" fill="#fff" opacity=".9"/></symbol>
+<symbol id="me" viewBox="0 0 40 80"><circle class="hd" cx="20" cy="12" r="9"/><path class="ln" d="M20 21v28M20 49l-10 26M20 49l10 26"/></symbol>
+</defs></svg>
+
+<header class="hero"><div class="wrap">
+<span class="pill">服務行銷｜期末個案提案</span><span class="pill">報告長度 12–15 分鐘</span>
+<h1>Heinz A.I. Ketchup<small>如果請 AI 畫一瓶番茄醬，為什麼它畫出來的總是像 Heinz？</small></h1>
+<p class="meta">2022｜Heinz × 加拿大創意代理商 Rethink｜生成式 AI 模型 DALL·E 2</p>
+
+<div class="win" role="img" aria-label="示意：在 AI 輸入 ketchup，生成的五瓶番茄醬造型都很相似">
+<div class="bar"><i></i><i></i><i></i><span>DALL·E 2 — 生成中…</span></div>
+<div class="prompt"><code>ketchup, renaissance painting, in space, as a sticker</code><b>Generate</b></div>
+<div class="gen"><svg viewBox="0 0 600 190">
+<g fill="var(--rose)" opacity=".9"><use href="#star" x="40" y="18" width="16" height="16"/><use href="#star" x="548" y="30" width="20" height="20"/><use href="#star" x="300" y="6" width="12" height="12"/></g>
+<g>
+<rect x="18" y="38" width="104" height="140" rx="14" class="lavT" fill="var(--lavT)"/><use href="#btl" x="50" y="50" width="40" height="118" fill="var(--red)"/>
+<rect x="134" y="38" width="104" height="140" rx="14" fill="var(--roseT)"/><use href="#btl" x="166" y="50" width="40" height="118" fill="var(--red)" transform="rotate(-8 186 109)"/>
+<rect x="250" y="38" width="104" height="140" rx="14" fill="var(--butter)" opacity=".7"/><use href="#btl" x="282" y="50" width="40" height="118" fill="var(--red)"/>
+<rect x="366" y="38" width="104" height="140" rx="14" fill="var(--sageT)"/><use href="#btl" x="398" y="50" width="40" height="118" fill="var(--red)" transform="rotate(7 418 109)"/>
+<rect x="482" y="38" width="104" height="140" rx="14" fill="var(--lavT)"/><use href="#btl" x="514" y="50" width="40" height="118" fill="var(--red)"/>
+</g></svg></div>
+<p class="cap">不管提示詞怎麼寫，AI 畫出來的都是同一種瓶子：玻璃瓶身、白瓶蓋、中間一塊標籤（示意圖）</p>
+</div>
+
+<nav class="toc" aria-label="段落">
+<a href="#why">可愛 × 酷在哪</a><a href="#flow">活動脈絡</a><a href="#journey">體驗旅程</a><a href="#concepts">行銷學連結</a><a href="#result">成效</a><a href="#debate">批判討論</a><a href="#agenda">報告架構</a><a href="#team">六人分工</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<h2 id="why"><svg class="st" fill="var(--red)"><use href="#star"/></svg>一句話：AI 自己幫 Heinz 證明「番茄醬 = Heinz」</h2>
+<p class="lead">品牌不用自己說「我是最經典的番茄醬」，而是讓一個看過幾億張圖的 AI 替它說。Heinz 把這個發現變成全球活動，再邀請消費者自己去試、去分享，最後連包裝都印上 AI 作品。</p>
+<div class="two">
+<div class="card cute"><h3><span class="tag">可愛在哪</span></h3><ul>
+<li>AI 畫的番茄醬有時歪歪的、有時在外太空，有點笨又很努力</li>
+<li>人人都能玩：打一句提示詞，就能生出一張「自己的番茄醬」</li>
+<li>最後真的印成限量瓶，作品從手機跑進超市</li></ul></div>
+<div class="card cool"><h3><span class="tag">酷在哪</span></h3><ul>
+<li>把 AI 的生成結果當成品牌定位的「第三方證據」</li>
+<li>2022 年生成式 AI 剛爆紅，搶在大家之前用</li>
+<li>一張瓶子的剪影就能跨國溝通，不需要翻譯</li></ul></div>
+</div>
+
+<h2 id="flow"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>活動脈絡：從一個實驗到一場全球活動</h2>
+<ol class="flow">
+<li><b>實驗</b>Rethink 用 DALL·E 2 輸入各種「番茄醬」提示詞</li>
+<li class="k"><b>發現</b>生成結果大多長得像 Heinz 的經典瓶<em>活動的核心洞察</em></li>
+<li><b>發表</b>把 AI 作品做成影片與社群內容公開</li>
+<li><b>共創</b>邀請消費者投稿自己的提示詞與 AI 作品</li>
+<li><b>擴散</b>延伸到戶外廣告、實體展覽與公關報導</li>
+<li class="k"><b>落地</b>AI 作品印上特別版包裝<em>回到貨架與購買</em></li>
+</ol>
+<p class="hint">脈絡的六步可直接當報告第二段的骨架；紅框兩步是要特別講透的關鍵轉折。</p>
+
+<h2 id="journey"><svg class="st" fill="var(--lav)"><use href="#star"/></svg>體驗旅程 Storyboard：一位消費者怎麼走進這場活動</h2>
+<div class="story">
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>01 滑到</span></div>
+<svg viewBox="0 0 200 120"><use href="#me" x="40" y="26" width="40" height="80"/><path class="ln" d="M60 66l22-10"/><rect x="80" y="36" width="26" height="40" rx="5" class="w" stroke="var(--ink)" stroke-width="2.4"/><use href="#btl" x="87" y="42" width="12" height="28" fill="var(--red)"/><text x="122" y="40" font-size="20">?!</text><use href="#star" x="150" y="60" width="18" height="18" fill="var(--rose)"/></svg>
+<p><b>社群上滑到一則貼文</b>「AI 畫的番茄醬，怎麼都長這樣？」好奇心被勾起。</p></div>
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>02 試試看</span></div>
+<svg viewBox="0 0 200 120"><use href="#me" x="22" y="26" width="40" height="80"/><path class="ln" d="M42 66l30 4"/><rect x="72" y="30" width="110" height="56" rx="8" class="w" stroke="var(--ink)" stroke-width="2.4"/><rect x="82" y="44" width="90" height="14" rx="7" class="lv"/><text x="88" y="78" font-size="11">ketchup in space</text></svg>
+<p><b>自己輸入提示詞</b>「在外太空的番茄醬」「梵谷風番茄醬」，參與門檻只有一句話。</p></div>
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>03 哇</span></div>
+<svg viewBox="0 0 200 120"><use href="#me" x="30" y="26" width="40" height="80"/><path class="ln" d="M50 66l-16-22M50 66l16-22"/><rect x="104" y="24" width="72" height="80" rx="10" class="bt"/><use href="#btl" x="128" y="34" width="24" height="60" fill="var(--red)"/><use href="#star" x="90" y="16" width="16" height="16" fill="var(--red)"/></svg>
+<p><b>生出來還是那個瓶子</b>驚訝又好笑，親身「驗證」了品牌想說的話。</p></div>
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>04 分享</span></div>
+<svg viewBox="0 0 200 120"><use href="#me" x="20" y="26" width="40" height="80"/><use href="#me" x="140" y="34" width="34" height="68"/><path class="ln" d="M64 50c24-26 54-26 72 0" stroke-dasharray="5 6"/><path class="ln" d="M130 44l6 6-8 3"/><circle cx="100" cy="30" r="10" class="rs"/></svg>
+<p><b>上傳、標記、轉給朋友</b>消費者從觀眾變成內容創作者，替品牌擴散。</p></div>
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>05 街上看到</span></div>
+<svg viewBox="0 0 200 120"><rect x="88" y="14" width="96" height="62" rx="6" class="lv"/><use href="#btl" x="124" y="20" width="22" height="50" fill="var(--red)"/><path class="ln" d="M120 76v34M152 76v34"/><use href="#me" x="22" y="30" width="38" height="76"/><path class="ln" d="M41 64l26-18"/></svg>
+<p><b>戶外看板與展覽</b>在城市裡看到 AI 作品被放大展出，線上話題延伸到實體。</p></div>
+<div class="panel"><div class="bar"><i></i><i></i><i></i><span>06 帶回家</span></div>
+<svg viewBox="0 0 200 120"><path class="ln" d="M120 40h56l-8 34h-42zM126 74l-4 14M170 74l4 14"/><use href="#btl" x="136" y="22" width="14" height="34" fill="var(--red)"/><use href="#btl" x="152" y="26" width="12" height="30" fill="var(--red)"/><use href="#me" x="40" y="26" width="40" height="80"/><path class="ln" d="M60 66l58-20"/><circle cx="130" cy="94" r="5" class="hd"/><circle cx="166" cy="94" r="5" class="hd"/></svg>
+<p><b>超市拿起限量瓶</b>包裝上印的是 AI 作品，話題最後變成購買理由。</p></div>
+</div>
+<p class="hint">口頭報告時可以照這六格講一個「小明的一天」，再對回下方的行銷概念。</p>
+
+<h2 id="concepts"><svg class="st" fill="var(--red)"><use href="#star"/></svg>行銷學連結：一個洞察，六個分析角度</h2>
+<div class="map">
+<div class="cn"><b>STP 策略</b>用最潮的 AI 話題，重新吸引年輕族群</div>
+<div class="cn"><b>品牌資產</b>品牌與「番茄醬」這個品類的聯想強到 AI 都學會了</div>
+<div class="cn"><b>品牌差異化</b>經典瓶身從「老派」轉成獨特的競爭優勢</div>
+<div class="hub">AI 畫番茄醬<br>＝ Heinz</div>
+<div class="cn"><b>整合行銷傳播 IMC</b>社群、公關、戶外、包裝說同一個故事</div>
+<div class="cn"><b>消費者共創</b>觀眾變創作者，內容由大家一起生產</div>
+<div class="cn"><b>全球標準化</b>一個瓶子剪影就能跨文化溝通</div>
+</div>
+
+<h2 id="result"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>活動成效與得獎紀錄</h2>
+<div class="stats">
+<div class="stat"><b>11.5 億+</b><span>全球贏得媒體曝光</span></div>
+<div class="stat"><b>+38%</b><span>社群互動率（相較過往活動）</span></div>
+<div class="stat"><b>5,500 萬+</b><span>戶外廣告曝光</span></div>
+</div>
+<div class="award">
+<div><svg width="18" height="18" fill="#8a7a3a"><use href="#star"/></svg>2023 Cannes Lions｜Social &amp; Influencer 銀獎</div>
+<div><svg width="18" height="18" fill="#8a7a3a"><use href="#star"/></svg>2023 Clio Awards｜金獎</div>
+</div>
+<p class="hint">數據整理自 Cannes Lions 創意報告、WARC 與 Clio Awards；正式報告前建議負責成效的組員逐項對回原始頁面。</p>
+
+<h2 id="debate"><svg class="st" fill="var(--lav)"><use href="#star"/></svg>批判討論：這真的是品牌的勝利嗎？</h2>
+<div class="q">AI 生成的圖片像 Heinz，代表品牌有強大的心智占有率，還是只反映了 AI 訓練資料裡的品牌偏差？</div>
+<div class="vs">
+<div class="card cute"><h3>心智占有率</h3><ul><li>網路上的番茄醬圖片多數是 Heinz，正是品牌長年累積的結果</li><li>AI 就像一個「看過全世界的消費者」</li></ul></div>
+<div class="mid">vs</div>
+<div class="card cool"><h3>資料偏差</h3><ul><li>AI 反映的是「被拍、被上傳最多的」，不等於消費者心中的偏好</li><li>品牌可能在放大一個既有的不公平優勢</li></ul></div>
+</div>
+<p>延伸問題可以留給台下：<strong>如果換成台灣的品牌與品類，AI 會畫出誰？</strong>例如請 AI 畫「珍珠奶茶」或「便利商店」，這能讓結尾跟同學互動。</p>
+
+<h2 id="agenda"><svg class="st" fill="var(--red)"><use href="#star"/></svg>報告架構建議（約 14 分鐘）</h2>
+<div class="timebar">
+<div style="flex:1.5"><b>開場</b>1.5 分</div>
+<div style="flex:2.5"><b>活動脈絡</b>2.5 分</div>
+<div style="flex:2"><b>旅程</b>2 分</div>
+<div style="flex:4"><b>行銷分析</b>4 分</div>
+<div style="flex:1.5"><b>成效</b>1.5 分</div>
+<div style="flex:2.5"><b>批判＋結論</b>2.5 分</div>
+</div>
+<p class="hint">開場可以現場請 AI 畫番茄醬，把案例的懸念直接演給大家看。</p>
+
+<h2 id="team"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>六人分工建議</h2>
+<div class="team">
+<div class="mem"><div class="who"><b>A</b><span>開場與背景<small>報告 1.5 分｜統整</small></span></div><ul><li>Heinz 品牌與 Rethink 背景</li><li>現場 AI 生圖示範</li><li>統一簡報風格與彩排時間</li></ul></div>
+<div class="mem"><div class="who"><b>B</b><span>活動脈絡<small>報告 2.5 分</small></span></div><ul><li>整理六步時間線</li><li>蒐集活動影片、AI 作品與包裝圖</li></ul></div>
+<div class="mem"><div class="who"><b>C</b><span>體驗旅程<small>報告 2 分</small></span></div><ul><li>繪製 storyboard</li><li>分析各接觸點的消費者心理</li></ul></div>
+<div class="mem"><div class="who"><b>D</b><span>STP・品牌資產・差異化<small>報告 2 分</small></span></div><ul><li>前三個行銷概念</li><li>與其他番茄醬品牌對照</li></ul></div>
+<div class="mem"><div class="who"><b>E</b><span>IMC・共創・全球標準化<small>報告 2 分＋1.5 分成效</small></span></div><ul><li>後三個行銷概念</li><li>核對成效數據與得獎原始來源</li></ul></div>
+<div class="mem"><div class="who"><b>F</b><span>批判討論與結論<small>報告 2.5 分｜Q&amp;A</small></span></div><ul><li>心智占有率 vs 資料偏差</li><li>台灣品牌延伸問題、帶 Q&amp;A</li></ul></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+<p>參考資料</p>
+<ul>
+<li><a href="https://www.warc.com/campaigns/heinz%3A-a.i.-ketchup-87303520d6f44db8875b63a3450f1c8c">WARC — Heinz: A.I. Ketchup</a></li>
+<li><a href="https://assets.ctfassets.net/8ha5xom4da7e/2012TTAnOFLpJZlLGUyVU5/20f4e511d7cd49b32f56478be50fd35e/LIONS_Creativity_Report_Series_4__Reset_with_AI-PDF">Cannes Lions Creativity Report — Reset with AI</a></li>
+<li>Clio Awards 得獎紀錄</li>
+</ul>
+<p>頁面中的瓶子與火柴人皆為示意插圖，非品牌官方素材。</p>
+</div></footer>
+</body></html>
