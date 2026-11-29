@@ -112,6 +112,17 @@ svg text{font-family:var(--body);font-weight:700;fill:var(--ink)}
 .lbl+h2{margin-top:14px}h2[id]{scroll-margin-top:34px}#refs{scroll-margin-top:10px}
 .mem{scroll-margin-top:130px}.mem:target{outline:2.5px solid var(--red);outline-offset:2px}
 @media(max-width:600px){.row>b{width:52px}}
+.team{grid-template-columns:minmax(0,1fr)!important}
+.mem dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:8px 0 0}
+.mem dt{font-size:12.5px;font-weight:700;color:var(--red)}.mem dd{margin:2px 0 0;font-size:14.5px;line-height:1.6}
+.mem dl div:nth-child(3) dt{color:var(--muted)}.mem dl div:nth-child(4) dd{font-weight:700}
+.sched,.rules{background:var(--bg2);border:1.5px solid var(--lav);border-radius:14px;padding:12px 18px;margin-bottom:14px}
+.st-t{margin:0 0 6px;font-weight:900}
+.sched ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sched li{background:var(--sageT);border-radius:10px;padding:8px 12px;font-size:14.5px}.sched li.k{background:var(--roseT)}
+.sched li span{display:block;font-weight:700;white-space:nowrap}
+.rules ul{margin:0;padding-left:20px;font-size:14.5px}
+@media(max-width:600px){.mem dl,.sched ol{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-block:20px 40px}
 footer li{margin:8px 0}footer .refs span{font-size:13px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -128,7 +139,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 <symbol id="me" viewBox="0 0 40 80"><circle cx="20" cy="12" r="9" style="fill:var(--bg2);stroke:var(--ink);stroke-width:2.6"/><path style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round" d="M20 21v28M20 49l-10 26M20 49l10 26"/></symbol>
 </defs></svg>
 
-<div class="top"><div class="in"><nav class="row" aria-label="段落"><b>GO TO</b><a href="#why">核心亮點</a><a href="#flow">活動脈絡</a><a href="#journey">體驗旅程</a><a href="#concepts">行銷分析</a><a href="#result">成效</a><a href="#debate">批判討論</a><a href="#agenda">報告架構</a><a href="#team">分工</a><a href="#refs">參考資料</a></nav><nav class="row" aria-label="組員"><b>FIND ME</b><a class="m" href="#m-a"><i>A</i>蕉蕉</a><a class="m" href="#m-b"><i>B</i>小魚</a><a class="m" href="#m-c"><i>C</i>美樂蒂</a><a class="m" href="#m-d"><i>D</i>小羅</a><a class="m" href="#m-e"><i>E</i>扣抵</a><a class="m" href="#m-f"><i>F</i>修睿</a></nav></div></div>
+<div class="top"><div class="in"><nav class="row" aria-label="段落"><b>GO TO</b><a href="#why">核心亮點</a><a href="#flow">活動脈絡</a><a href="#journey">體驗旅程</a><a href="#concepts">行銷分析</a><a href="#result">成效</a><a href="#debate">批判討論</a><a href="#agenda">報告架構</a><a href="#team">分工時程</a><a href="#refs">參考資料</a></nav><nav class="row" aria-label="組員"><b>FIND ME</b><a class="m" href="#m-a"><i>A</i>蕉蕉</a><a class="m" href="#m-b"><i>B</i>小魚</a><a class="m" href="#m-c"><i>C</i>美樂蒂</a><a class="m" href="#m-d"><i>D</i>小羅</a><a class="m" href="#m-e"><i>E</i>扣抵</a><a class="m" href="#m-f"><i>F</i>修睿</a></nav></div></div>
 <header class="hero"><div class="wrap">
 <span class="exe">AI_KETCHUP.EXE</span><br><span class="pill">服務行銷｜期末個案提案</span><span class="pill">報告長度 12–15 分鐘</span>
 <h1>Heinz A.I. Ketchup<small>如果請 AI 畫一瓶番茄醬，為什麼它畫出來的總是像 Heinz？</small></h1>
@@ -238,27 +249,35 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 <p>延伸問題可以留給台下：<strong>如果換成台灣的品牌與品類，AI 會畫出誰？</strong>例如請 AI 畫「珍珠奶茶」或「便利商店」，這能讓結尾跟同學互動。</p>
 
 <p class="lbl">07 · AGENDA</p>
-<h2 id="agenda"><svg class="st" fill="var(--red)"><use href="#star"/></svg>報告架構建議（約 14 分鐘）</h2>
+<h2 id="agenda"><svg class="st" fill="var(--red)"><use href="#star"/></svg>報告架構（共 14 分鐘，留 1 分鐘緩衝）</h2>
 <div class="timebar">
-<div style="flex:1.5"><b>開場</b>1.5 分</div>
-<div style="flex:2.5"><b>活動脈絡</b>2.5 分</div>
-<div style="flex:2"><b>旅程</b>2 分</div>
-<div style="flex:4"><b>行銷分析</b>4 分</div>
-<div style="flex:1.5"><b>成效</b>1.5 分</div>
-<div style="flex:2.5"><b>批判＋結論</b>2.5 分</div>
+<div style="flex:1.5"><b>A 背景</b>1.5 分</div>
+<div style="flex:2.5"><b>B 脈絡</b>2.5 分</div>
+<div style="flex:2"><b>C 體驗</b>2 分</div>
+<div style="flex:2"><b>D 分析 I</b>2 分</div>
+<div style="flex:3.5"><b>E 分析 II＋成效</b>3.5 分</div>
+<div style="flex:2.5"><b>F 總結</b>2.5 分</div>
 </div>
 <p class="hint">開場可以現場請 AI 畫番茄醬，把案例的懸念直接演給大家看。</p>
 
-<p class="lbl">08 · TEAM</p>
-<h2 id="team"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>六人分工建議</h2>
-<div class="team">
-<div class="mem" id="m-a"><div class="who"><b>A</b><span>背景｜蕉蕉<small>報告 1.5 分</small></span></div><ul><li>Heinz 品牌與 Rethink 背景</li><li>前作 Draw Ketchup（2021）</li><li>現場 AI 生圖示範</li></ul></div>
-<div class="mem" id="m-b"><div class="who"><b>B</b><span>脈絡＋簡報整理｜小魚<small>報告 2.5 分｜統整簡報</small></span></div><ul><li>整理六步時間線</li><li>蒐集活動影片、AI 作品與包裝圖</li><li>統一簡報風格、彙整全組投影片</li></ul></div>
-<div class="mem" id="m-c"><div class="who"><b>C</b><span>體驗旅程｜美樂蒂<small>報告 2 分</small></span></div><ul><li>繪製 storyboard</li><li>分析各接觸點的消費者心理</li></ul></div>
-<div class="mem" id="m-d"><div class="who"><b>D</b><span>MKT 分析 I｜小羅<small>報告 2 分</small></span></div><ul><li>前三個行銷概念</li><li>與其他番茄醬品牌對照</li></ul></div>
-<div class="mem" id="m-e"><div class="who"><b>E</b><span>MKT 分析 II｜扣抵<small>報告 2 分＋1.5 分成效</small></span></div><ul><li>後三個行銷概念</li><li>核對成效數據與得獎原始來源</li></ul></div>
-<div class="mem" id="m-f"><div class="who"><b>F</b><span>總結｜修睿<small>報告 2.5 分｜Q&amp;A</small></span></div><ul><li>心智占有率 vs 資料偏差</li><li>台灣品牌延伸問題、帶 Q&amp;A</li></ul></div>
-</div>
+<p class="lbl">08 · TEAM &amp; SCHEDULE</p>
+<h2 id="team"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>六人分工</h2>
+<div class="sched"><p class="st-t">🗓️ 時程</p><ol>
+<li><span>📝 12/6（日）22:00</span>@All 完成簡報</li>
+<li><span>🐟 12/8（二）22:00</span>小魚整理完</li>
+<li class="k"><span>🎤 12/14（一）</span>報告日</li></ol></div>
+<div class="rules"><p class="st-t">共通規則</p><ul>
+<li>講稿字數上限 ≈ 分鐘數 × 250 字，超過就刪；每頁只講一個重點</li>
+<li>用到數據就在頁面角落標來源，名詞統一：「贏得曝光」「Rethink」「DALL·E 2」</li>
+<li>每個人最後一句是接棒句，讓下一位自然接上；不要提前講下一位的內容</li>
+<li>投影片沿用網站色票（奶油底、霧番茄紅、醃黃瓜綠），由小魚統一</li></ul></div>
+<div class="team"><article class="mem" id="m-a"><div class="who"><b>A</b><span>背景｜蕉蕉<small>1.5 分｜2–3 頁｜講稿約 380 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>開場懸念（示範請 AI 畫番茄醬）→ Heinz 品牌小檔案與市占 → 2021 前作 Draw Ketchup（請人畫番茄醬，大家都畫 Heinz）→ 合作代理商 Rethink → 拋出本報告的問題</dd></div><div><dt>要產出</dt><dd>AI 生圖示範截圖或錄影、品牌小檔案一頁、Draw Ketchup 一頁</dd></div><div><dt>不講（交給別人）</dt><dd>2022 活動怎麼執行（B）、成效數字（E）、AI 偏差討論（F）</dd></div><div><dt>接棒句</dt><dd>「人會畫 Heinz，那 AI 呢？交給小魚帶大家看 2022 年發生什麼事。」</dd></div></dl></article><article class="mem" id="m-b"><div class="who"><b>B</b><span>脈絡＋簡報整理｜小魚<small>2.5 分｜3–4 頁｜講稿約 630 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>六步時間線：實驗 → 發現 → 發表 → 消費者共創 → 擴散（戶外、Spatial 元宇宙藝廊）→ 落地（限量包裝）；後續延伸（SXSW 互動看板）一句帶過</dd></div><div><dt>要產出</dt><dd>時間線圖、活動影片片段（30 秒內）、AI 作品與包裝圖；儘早發簡報模板與色票，12/8 前整合全組簡報、統一用詞</dd></div><div><dt>不講（交給別人）</dt><dd>為什麼有效的理論分析（D/E）、消費者感受（C）——只講「發生了什麼」</dd></div><div><dt>接棒句</dt><dd>「這是品牌看到的版本，那一個普通消費者會怎麼經歷這場活動？」</dd></div></dl></article><article class="mem" id="m-c"><div class="who"><b>C</b><span>體驗旅程｜美樂蒂<small>2 分｜2–3 頁｜講稿約 500 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>用 storyboard 六格走一遍消費者旅程，重點放在每個接觸點的心理：好奇 → 參與 → 驚喜驗證 → 分享 → 再接觸 → 購買</dd></div><div><dt>要產出</dt><dd>六格旅程圖（可沿用網站火柴人）、每格一句「消費者心裡在想什麼」</dd></div><div><dt>不講（交給別人）</dt><dd>行銷理論名詞（留給 D/E 拆），只點出「這一格有設計」</dd></div><div><dt>接棒句</dt><dd>「這趟旅程背後藏了哪些行銷設計？交給小羅拆解。」</dd></div></dl></article><article class="mem" id="m-d"><div class="who"><b>D</b><span>MKT 分析 I：策略層｜小羅<small>2 分｜3 頁｜講稿約 500 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>STP、品牌資產、品牌差異化——回答「Heinz 為什麼要這樣做」</dd></div><div><dt>要產出</dt><dd>每個概念一頁：一句定義＋本案證據＋小結。STP 可引 WARC（提升年輕族群關聯性）；品牌資產可引 Muse by Clio 的市占數字</dd></div><div><dt>不講（交給別人）</dt><dd>傳播管道與執行細節（E）、成效數字（E）</dd></div><div><dt>接棒句</dt><dd>「策略定好了，那要怎麼讓全世界都看到？」</dd></div></dl></article><article class="mem" id="m-e"><div class="who"><b>E</b><span>MKT 分析 II：執行層＋成效｜扣抵<small>3.5 分｜4 頁｜講稿約 880 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>IMC、消費者共創、全球標準化——回答「Heinz 怎麼做到的」；接著報成效與得獎</dd></div><div><dt>要產出</dt><dd>接觸點地圖（社群／公關／戶外／包裝）、共創機制一頁、成效頁（每個數字標來源：贏得曝光 11.5 億 vs 8.5 億兩版本；互動率 +38% 是相較基準值）</dd></div><div><dt>不講（交給別人）</dt><dd>策略動機（D）、評價這些數字好不好（F）</dd></div><div><dt>接棒句</dt><dd>「數字很漂亮，但這真的代表 Heinz 很強嗎？」</dd></div></dl></article><article class="mem" id="m-f"><div class="who"><b>F</b><span>總結｜修睿<small>2.5 分｜2–3 頁｜講稿約 630 字</small></span></div>
+<dl><div><dt>負責範圍</dt><dd>批判問題正反兩方（心智占有率 vs 訓練資料偏差；Rethink 自稱 DALL·E 2 因此被重新訓練以減少品牌偏差）→ 三點 takeaway → 台灣品牌互動問題 → 帶 Q&A</dd></div><div><dt>要產出</dt><dd>正反比較頁、takeaway 頁、互動問題頁</dd></div><div><dt>不講（交給別人）</dt><dd>重述前面的細節，只引用前面的結論</dd></div><div><dt>接棒句</dt><dd>結尾：「下一次 AI 幫你畫的，會是哪個台灣品牌？」</dd></div></dl></article></div>
 </main>
 
 <footer><div class="wrap">
