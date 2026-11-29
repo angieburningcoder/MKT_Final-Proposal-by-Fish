@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heinz A.I. Ketchup 提案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Unbounded:wght@600;800&family=DotGothic16&display=swap">
 <style>
 /* VOICE: 輕鬆好玩但有分析骨架的課堂提案
    IDEA: 2000 年代電腦桌面——每段像一個彈出視窗，AI 生圖像在跑 prompt
@@ -16,7 +16,7 @@
 --chrome:linear-gradient(180deg,light-dark(#FFFFFF,#45332D) 0%,light-dark(#F3E6DA,#30231F) 55%,light-dark(#E6D3C3,#281D19) 100%);
 --display:"Unbounded","Noto Sans TC",sans-serif;--body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip;
 background-image:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.5px);background-size:22px 22px}
 .wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
@@ -98,6 +98,20 @@ svg text{font-family:var(--body);font-weight:700;fill:var(--ink)}
 .mem:nth-child(even) .who b{background:var(--sage)}
 .mem .who span{font-weight:700;line-height:1.3}.mem .who small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
 .mem ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--lav);box-shadow:0 4px 0 var(--lavT)}
+.top .in{max-width:900px;margin:auto;padding:7px max(16px,4vw);display:grid;gap:5px}
+.row{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.row>b{flex:none;width:64px;font:12px/1 "DotGothic16",monospace;color:var(--red)}
+.row a{flex:none;font-size:13px;line-height:1.5;text-decoration:none;color:var(--ink);border:1.5px solid var(--lav);border-radius:999px;padding:3px 11px;background:var(--bg2);transition:background .2s}
+.row a:hover,.row a.on{background:var(--red);border-color:var(--red);color:#fff}
+.row a.m{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 4px}
+.row a.m i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--lavT);color:var(--strong);font:800 11px/1 "Unbounded";font-style:normal}
+.exe{display:inline-flex;align-items:center;gap:8px;font:14px/1 "DotGothic16",monospace;color:var(--strong);background:var(--bg2);border:1.5px solid var(--lav);border-radius:8px;padding:6px 10px;margin-bottom:14px;box-shadow:3px 3px 0 var(--lav)}
+.exe::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--roseT)}
+.lbl{margin:56px 0 -8px;font:13px/1 "DotGothic16",monospace;color:var(--red);letter-spacing:.06em}
+.lbl+h2{margin-top:14px}
+.mem{scroll-margin-top:130px}.mem:target{outline:2.5px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.row>b{width:52px}}
 footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-block:20px 40px}
 footer li{margin:8px 0}footer .refs span{font-size:13px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -110,12 +124,13 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="star" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></symbol>
-<symbol id="btl" viewBox="0 0 40 90"><path d="M15 2h10v10c0 4 9 10 11 22c2 14 2 38 0 50c-1 4-3 5-6 5H10c-3 0-5-1-6-5C2 72 2 48 4 34C6 22 15 16 15 12Z"/><rect x="9" y="44" width="22" height="20" rx="4" fill="#fff" opacity=".85"/><rect x="14" y="0" width="12" height="7" rx="2" fill="#fff" opacity=".9"/></symbol>
+<symbol id="btl" viewBox="0 0 40 90"><path d="M15 2h10v10c0 4 9 10 11 22c2 14 2 38 0 50c-1 4-3 5-6 5H10c-3 0-5-1-6-5C2 72 2 48 4 34C6 22 15 16 15 12Z"/><rect x="9" y="44" width="22" height="20" rx="4" fill="#fff" opacity=".9"/><circle cx="15.5" cy="52" r="1.8" fill="#2E211D"/><circle cx="24.5" cy="52" r="1.8" fill="#2E211D"/><path d="M17.5 56.5q2.5 2.2 5 0" stroke="#2E211D" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="56" r="1.8" fill="#F2A99E"/><circle cx="27.5" cy="56" r="1.8" fill="#F2A99E"/><rect x="14" y="0" width="12" height="7" rx="2" fill="#fff" opacity=".9"/></symbol>
 <symbol id="me" viewBox="0 0 40 80"><circle cx="20" cy="12" r="9" style="fill:var(--bg2);stroke:var(--ink);stroke-width:2.6"/><path style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round" d="M20 21v28M20 49l-10 26M20 49l10 26"/></symbol>
 </defs></svg>
 
+<div class="top"><div class="in"><nav class="row" aria-label="段落"><b>GO TO</b><a href="#why">核心亮點</a><a href="#flow">活動脈絡</a><a href="#journey">體驗旅程</a><a href="#concepts">行銷分析</a><a href="#result">成效</a><a href="#debate">批判討論</a><a href="#agenda">報告架構</a><a href="#team">分工</a><a href="#refs">參考資料</a></nav><nav class="row" aria-label="組員"><b>FIND ME</b><a class="m" href="#m-a"><i>A</i>蕉蕉</a><a class="m" href="#m-b"><i>B</i>小魚</a><a class="m" href="#m-c"><i>C</i>美樂蒂</a><a class="m" href="#m-d"><i>D</i>小羅</a><a class="m" href="#m-e"><i>E</i>扣抵</a><a class="m" href="#m-f"><i>F</i>修睿</a></nav></div></div>
 <header class="hero"><div class="wrap">
-<span class="pill">服務行銷｜期末個案提案</span><span class="pill">報告長度 12–15 分鐘</span>
+<span class="exe">AI_KETCHUP.EXE</span><br><span class="pill">服務行銷｜期末個案提案</span><span class="pill">報告長度 12–15 分鐘</span>
 <h1>Heinz A.I. Ketchup<small>如果請 AI 畫一瓶番茄醬，為什麼它畫出來的總是像 Heinz？</small></h1>
 <p class="meta">2022｜Heinz × 加拿大創意代理商 Rethink｜生成式 AI 模型 DALL·E 2｜<a href="https://youtu.be/4dxZwAAyEb0">看活動影片</a></p>
 
@@ -134,12 +149,10 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 <p class="cap">不管提示詞怎麼寫，AI 畫出來的都是同一種瓶子：玻璃瓶身、白瓶蓋、中間一塊標籤（示意圖）</p>
 </div>
 
-<nav class="toc" aria-label="段落">
-<a href="#why">可愛 × 酷在哪</a><a href="#flow">活動脈絡</a><a href="#journey">體驗旅程</a><a href="#concepts">行銷學連結</a><a href="#result">成效</a><a href="#debate">批判討論</a><a href="#agenda">報告架構</a><a href="#team">六人分工</a>
-</nav>
 </div></header>
 
 <main class="wrap">
+<p class="lbl">01 · HIGHLIGHT</p>
 <h2 id="why"><svg class="st" fill="var(--red)"><use href="#star"/></svg>核心亮點：AI 自己幫 Heinz 證明「番茄醬 = Heinz」</h2>
 <p class="lead">品牌不用自己說「我是最經典的番茄醬」，而是讓一個看過幾億張圖的 AI 替它說。Heinz 把這個發現變成全球活動，再邀請消費者自己去試、去分享，最後連包裝都印上 AI 作品。</p>
 <div class="two">
@@ -153,6 +166,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 <li>一張瓶子的剪影就能跨國溝通，不需要翻譯</li></ul></div>
 </div>
 
+<p class="lbl">02 · TIMELINE</p>
 <h2 id="flow"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>活動脈絡：從一個實驗到一場全球活動</h2>
 <ol class="flow">
 <li><b>實驗</b>Rethink 用 DALL·E 2 輸入各種「番茄醬」提示詞</li>
@@ -164,6 +178,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </ol>
 <p class="hint">脈絡的六步可直接當報告第二段的骨架；紅框兩步是要特別講透的關鍵轉折。</p>
 
+<p class="lbl">03 · STORYBOARD</p>
 <h2 id="journey"><svg class="st" fill="var(--lav)"><use href="#star"/></svg>體驗旅程 Storyboard：一位消費者怎麼走進這場活動</h2>
 <div class="story">
 <div class="panel"><div class="bar"><i></i><i></i><i></i><span>01 滑到</span></div>
@@ -187,6 +202,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </div>
 <p class="hint">口頭報告時可以照這六格講一個「小明的一天」，再對回下方的行銷概念。</p>
 
+<p class="lbl">04 · MKT_ANALYSIS</p>
 <h2 id="concepts"><svg class="st" fill="var(--red)"><use href="#star"/></svg>行銷學連結：一個洞察，六個分析角度</h2>
 <div class="map">
 <div class="cn"><b>STP 策略</b>用最潮的 AI 話題，重新吸引年輕族群</div>
@@ -198,6 +214,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 <div class="cn"><b>全球標準化</b>一個瓶子剪影就能跨文化溝通</div>
 </div>
 
+<p class="lbl">05 · RESULTS</p>
 <h2 id="result"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>活動成效與得獎紀錄</h2>
 <div class="stats">
 <div class="stat"><b>11.5 億+</b><span>全球贏得媒體曝光</span></div>
@@ -210,6 +227,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </div>
 <p class="hint">注意：贏得曝光有兩個版本——WARC 與 The Drum 寫 11.5 億，較早的 Clio 參賽資料寫 8.5 億（推測是活動不同階段的統計），報告時建議標註來源。互動率 +38% 是相較基準值（ADC Awards 參賽說明）。</p>
 
+<p class="lbl">06 · DEBATE</p>
 <h2 id="debate"><svg class="st" fill="var(--lav)"><use href="#star"/></svg>批判討論：這真的是品牌的勝利嗎？</h2>
 <div class="q">AI 生成的圖片像 Heinz，代表品牌有強大的心智占有率，還是只反映了 AI 訓練資料裡的品牌偏差？</div>
 <div class="vs">
@@ -219,6 +237,7 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </div>
 <p>延伸問題可以留給台下：<strong>如果換成台灣的品牌與品類，AI 會畫出誰？</strong>例如請 AI 畫「珍珠奶茶」或「便利商店」，這能讓結尾跟同學互動。</p>
 
+<p class="lbl">07 · AGENDA</p>
 <h2 id="agenda"><svg class="st" fill="var(--red)"><use href="#star"/></svg>報告架構建議（約 14 分鐘）</h2>
 <div class="timebar">
 <div style="flex:1.5"><b>開場</b>1.5 分</div>
@@ -230,20 +249,22 @@ footer li{margin:8px 0}footer .refs span{font-size:13px}
 </div>
 <p class="hint">開場可以現場請 AI 畫番茄醬，把案例的懸念直接演給大家看。</p>
 
+<p class="lbl">08 · TEAM</p>
 <h2 id="team"><svg class="st" fill="var(--sage)"><use href="#star"/></svg>六人分工建議</h2>
 <div class="team">
-<div class="mem"><div class="who"><b>A</b><span>背景｜蕉蕉<small>報告 1.5 分</small></span></div><ul><li>Heinz 品牌與 Rethink 背景</li><li>前作 Draw Ketchup（2021）</li><li>現場 AI 生圖示範</li></ul></div>
-<div class="mem"><div class="who"><b>B</b><span>脈絡＋簡報整理｜小魚<small>報告 2.5 分｜統整簡報</small></span></div><ul><li>整理六步時間線</li><li>蒐集活動影片、AI 作品與包裝圖</li><li>統一簡報風格、彙整全組投影片</li></ul></div>
-<div class="mem"><div class="who"><b>C</b><span>體驗旅程｜美樂蒂<small>報告 2 分</small></span></div><ul><li>繪製 storyboard</li><li>分析各接觸點的消費者心理</li></ul></div>
-<div class="mem"><div class="who"><b>D</b><span>MKT 分析 I｜小羅<small>報告 2 分</small></span></div><ul><li>前三個行銷概念</li><li>與其他番茄醬品牌對照</li></ul></div>
-<div class="mem"><div class="who"><b>E</b><span>MKT 分析 II｜扣抵<small>報告 2 分＋1.5 分成效</small></span></div><ul><li>後三個行銷概念</li><li>核對成效數據與得獎原始來源</li></ul></div>
-<div class="mem"><div class="who"><b>F</b><span>總結｜修睿<small>報告 2.5 分｜Q&amp;A</small></span></div><ul><li>心智占有率 vs 資料偏差</li><li>台灣品牌延伸問題、帶 Q&amp;A</li></ul></div>
+<div class="mem" id="m-a"><div class="who"><b>A</b><span>背景｜蕉蕉<small>報告 1.5 分</small></span></div><ul><li>Heinz 品牌與 Rethink 背景</li><li>前作 Draw Ketchup（2021）</li><li>現場 AI 生圖示範</li></ul></div>
+<div class="mem" id="m-b"><div class="who"><b>B</b><span>脈絡＋簡報整理｜小魚<small>報告 2.5 分｜統整簡報</small></span></div><ul><li>整理六步時間線</li><li>蒐集活動影片、AI 作品與包裝圖</li><li>統一簡報風格、彙整全組投影片</li></ul></div>
+<div class="mem" id="m-c"><div class="who"><b>C</b><span>體驗旅程｜美樂蒂<small>報告 2 分</small></span></div><ul><li>繪製 storyboard</li><li>分析各接觸點的消費者心理</li></ul></div>
+<div class="mem" id="m-d"><div class="who"><b>D</b><span>MKT 分析 I｜小羅<small>報告 2 分</small></span></div><ul><li>前三個行銷概念</li><li>與其他番茄醬品牌對照</li></ul></div>
+<div class="mem" id="m-e"><div class="who"><b>E</b><span>MKT 分析 II｜扣抵<small>報告 2 分＋1.5 分成效</small></span></div><ul><li>後三個行銷概念</li><li>核對成效數據與得獎原始來源</li></ul></div>
+<div class="mem" id="m-f"><div class="who"><b>F</b><span>總結｜修睿<small>報告 2.5 分｜Q&amp;A</small></span></div><ul><li>心智占有率 vs 資料偏差</li><li>台灣品牌延伸問題、帶 Q&amp;A</li></ul></div>
 </div>
 </main>
 
 <footer><div class="wrap">
-<p>參考資料</p>
+<p class="lbl" id="refs" style="margin-top:8px">09 · REFERENCES</p><p>參考資料</p>
 <ul class="refs"><li><a href="https://youtu.be/4dxZwAAyEb0">活動影片（YouTube）</a><br><span>先看這支，一分鐘掌握整個活動</span></li><li><a href="https://www.warc.com/en/campaigns/heinz%3A-a.i.-ketchup-87303520d6f44db8875b63a3450f1c8c">WARC Creative 100 — Heinz: A.I. Ketchup</a><br><span>目標：提升年輕族群關聯性；11.5 億贏得曝光</span></li><li><a href="https://www.lovethework.com/work-awards/entries/674863">Cannes Lions 參賽頁 — Social Insights &amp; Engagement</a><br><span>消費者投稿提示詞、Spatial 元宇宙藝廊、DALL·E 2 品牌偏差</span></li><li><a href="https://www.lovethework.com/work-awards/campaigns/heinz-ai-ketchup-1525671">Cannes Lions 案例總覽 — Heinz A.I. Ketchup</a><br><span>OOH、平面、社群整合活動的官方說明</span></li><li><a href="https://lovethework.com/work-awards/campaigns/it-has-to-be-heinz-1634280">Cannes Lions 2024 — It Has To Be Heinz</a><br><span>把 AI Ketchup 放進品牌長期策略，適合總結延伸</span></li><li><a href="https://www.thedrum.com/news/2023/11/29/heinz-re-connecting-with-young-consumers">The Drum — Heinz on re-connecting with young consumers</a><br><span>STP／年輕族群分析可用</span></li><li><a href="https://www.thedrum.com/news/2022/08/12/how-heinz-s-agency-used-machine-learning-prove-its-ketchup-the-dominant-condiment">The Drum — Rethink 如何用機器學習證明 Heinz 是番茄醬代名詞</a><br><span>創意團隊訪談：不想讓 Heinz 變成老品牌</span></li><li><a href="https://www.thedrum.com/news/2024/02/08/rethink-shares-secret-sauce-behind-heinz-ai-campaign-won-the-drum-awards-festival">The Drum — Rethink shares secret sauce behind Heinz AI campaign</a><br><span>幕後：取得 DALL·E 測試版、使用上的灰色地帶</span></li><li><a href="https://musebyclios.com/advertising/asked-to-draw-ketchup-even-a-i-chose-heinz/">Muse by Clio — Asked to 'Draw Ketchup,' Even A.I. Chose Heinz</a><br><span>Heinz 市占率、品牌經理說法，品牌資產段落可用</span></li><li><a href="https://www.oneclub.org/awards/adcawards/-award/46993/">ADC Awards 2023 — A.I. Ketchup</a><br><span>社群互動率高於基準 38%、Ducati 等品牌參與</span></li><li><a href="https://adsoftheworld.com/campaigns/a-i-ketchup">Ads of the World — A.I. Ketchup</a><br><span>Clio 金獎、完整製作團隊名單</span></li><li><a href="https://lovethework.com/work-awards/campaigns/heinz-ai-ketchup-1620355">Cannes Lions 2024 — SXSW 互動看板延伸</a><br><span>後續：GPT-4 即時生成廣告看板</span></li><li><a href="https://assets.ctfassets.net/8ha5xom4da7e/2012TTAnOFLpJZlLGUyVU5/20f4e511d7cd49b32f56478be50fd35e/LIONS_Creativity_Report_Series_4__Reset_with_AI-PDF">Cannes Lions Creativity Report — Reset with AI（PDF）</a><br><span>產業視角：AI 與創意</span></li></ul>
 <p>頁面中的瓶子與火柴人皆為示意插圖，非品牌官方素材。</p>
 </div></footer>
+<script>{const L=[...document.querySelectorAll('.row a[href^="#"]:not(.m)')];const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=L.find(a=>a.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('h2[id],#refs').forEach(h=>io.observe(h))}</script>
 </body></html>
